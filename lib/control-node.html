@@ -1,0 +1,80 @@
+<!-- RabbitMQ Control Node (Editor) -->
+<script type="text/x-red" data-template-name="rabbitmq control">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> Server</label>
+    <input type="text" id="node-input-server" placeholder="RabbitMQ Config">
+  </div>
+  <div class="form-row">
+    <label for="node-input-operation"><i class="fa fa-cog"></i> Operation</label>
+    <select id="node-input-operation" style="width: 70%;">
+      <option value="getStatus">Get Queue Status</option>
+      <option value="pause">Pause Queue</option>
+      <option value="resume">Resume Queue</option>
+      <option value="purge">Purge Queue</option>
+      <option value="getDlqStatus">Get DLQ Status</option>
+      <option value="purgeDlq">Purge DLQ</option>
+      <option value="replayDlq">Replay DLQ</option>
+      <option value="listQueues">List Queues</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-queue"><i class="fa fa-list"></i> Queue</label>
+    <input type="text" id="node-input-queue" placeholder="Queue Name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-targetNodeId"><i class="fa fa-crosshairs"></i> OR Target Node ID</label>
+    <input type="text" id="node-input-targetNodeId" placeholder="Node ID (optional)">
+  </div>
+</script>
+
+<script type="text/x-red" data-help-name="rabbitmq control">
+  <p>Controls RabbitMQ queues and consumers.</p>
+  <p>This node provides various operations for managing RabbitMQ queues and consumers.</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt>operation</dt>
+    <dd>Optional. Overrides the configured operation. Can be one of: getStatus, pause, resume, purge, getDlqStatus, purgeDlq, replayDlq, listQueues.</dd>
+    <dt>queue</dt>
+    <dd>Optional. Overrides the configured queue name.</dd>
+    <dt>count</dt>
+    <dd>For replayDlq operation, specifies the number of messages to replay.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <p>An object containing the result of the operation.</p>
+  <h3>Operations</h3>
+  <ul>
+    <li><b>Get Queue Status</b>: Returns information about the queue (message count, consumer count, etc.)</li>
+    <li><b>Pause Queue</b>: Pauses message consumption from the queue</li>
+    <li><b>Resume Queue</b>: Resumes message consumption from the queue</li>
+    <li><b>Purge Queue</b>: Removes all messages from the queue</li>
+    <li><b>Get DLQ Status</b>: Returns information about the dead letter queue</li>
+    <li><b>Purge DLQ</b>: Removes all messages from the dead letter queue</li>
+    <li><b>Replay DLQ</b>: Replays messages from the dead letter queue to the original queue</li>
+    <li><b>List Queues</b>: Lists all queues (stub implementation)</li>
+  </ul>
+</script>
+
+<script type="text/javascript">
+RED.nodes.registerType('rabbitmq control', {
+  category: 'message queuing',
+  color: '#E6E0F8',
+  defaults: {
+    name: { value: '' },
+    server: { type: 'rabbitmq-config', required: true },
+    operation: { value: 'getStatus' },
+    queue: { value: '' },
+    targetNodeId: { value: '' }
+  },
+  inputs: 1,
+  outputs: 1,
+  icon: 'rabbitmq.png',
+  label() {
+    return this.name || 'rabbitmq control';
+  },
+  paletteLabel: 'RabbitMQ control'
+});
+</script>

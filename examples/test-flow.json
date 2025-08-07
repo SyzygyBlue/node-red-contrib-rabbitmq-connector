@@ -1,0 +1,153 @@
+[
+    {
+        "id": "rabbitmq-connector-test-flow",
+        "label": "RabbitMQ Connector Test Flow",
+        "nodes": [
+            {
+                "id": "rabbitmq-config-1",
+                "type": "rabbitmq-config",
+                "name": "Local RabbitMQ",
+                "host": "localhost",
+                "port": "5672",
+                "vhost": "/",
+                "username": "guest",
+                "password": "guest",
+                "heartbeat": "60",
+                "connectionTimeout": "10000",
+                "reconnectTime": "5000"
+            },
+            {
+                "id": "rabbitmq-in-1",
+                "type": "rabbitmq in",
+                "name": "Test Consumer",
+                "server": "rabbitmq-config-1",
+                "queue": "test.queue",
+                "ack": true,
+                "prefetch": "10",
+                "durable": true,
+                "exclusive": false,
+                "autoDelete": false,
+                "noLocal": false,
+                "x": 350,
+                "y": 200,
+                "wires": [
+                    ["debug-output-1"]
+                ]
+            },
+            {
+                "id": "rabbitmq-out-1",
+                "type": "rabbitmq out",
+                "name": "Test Publisher",
+                "server": "rabbitmq-config-1",
+                "exchange": "test.exchange",
+                "exchangeType": "direct",
+                "routingKey": "test.key",
+                "queue": "",
+                "persistent": true,
+                "mandatory": false,
+                "contentType": "application/json",
+                "x": 350,
+                "y": 100,
+                "wires": []
+            },
+            {
+                "id": "inject-1",
+                "type": "inject",
+                "name": "Send Test Message",
+                "props": [
+                    {
+                        "p": "payload"
+                    },
+                    {
+                        "p": "topic",
+                        "vt": "str"
+                    }
+                ],
+                "repeat": "",
+                "crontab": "",
+                "once": false,
+                "onceDelay": 0.1,
+                "topic": "test.key",
+                "payload": "{\"test\":\"message\",\"timestamp\":" + Date.now() + "}",
+                "payloadType": "json",
+                "x": 130,
+                "y": 100,
+                "wires": [
+                    ["rabbitmq-out-1"]
+                ]
+            },
+            {
+                "id": "debug-output-1",
+                "type": "debug",
+                "name": "Debug Messages",
+                "active": true,
+                "tosidebar": true,
+                "console": false,
+                "tostatus": false,
+                "complete": "true",
+                "targetType": "full",
+                "statusVal": "",
+                "statusType": "auto",
+                "x": 570,
+                "y": 200,
+                "wires": []
+            },
+            {
+                "id": "rabbitmq-control-1",
+                "type": "rabbitmq control",
+                "name": "Queue Control",
+                "server": "rabbitmq-config-1",
+                "operation": "getStatus",
+                "queue": "test.queue",
+                "targetNodeId": "",
+                "x": 350,
+                "y": 300,
+                "wires": [
+                    ["debug-status-1"]
+                ]
+            },
+            {
+                "id": "inject-2",
+                "type": "inject",
+                "name": "Get Queue Status",
+                "props": [
+                    {
+                        "p": "payload"
+                    },
+                    {
+                        "p": "topic",
+                        "vt": "str"
+                    }
+                ],
+                "repeat": "",
+                "crontab": "",
+                "once": false,
+                "onceDelay": 0.1,
+                "topic": "",
+                "payload": "",
+                "payloadType": "date",
+                "x": 130,
+                "y": 300,
+                "wires": [
+                    ["rabbitmq-control-1"]
+                ]
+            },
+            {
+                "id": "debug-status-1",
+                "type": "debug",
+                "name": "Debug Status",
+                "active": true,
+                "tosidebar": true,
+                "console": false,
+                "tostatus": false,
+                "complete": "payload",
+                "targetType": "msg",
+                "statusVal": "",
+                "statusType": "auto",
+                "x": 570,
+                "y": 300,
+                "wires": []
+            }
+        ]
+    }
+]

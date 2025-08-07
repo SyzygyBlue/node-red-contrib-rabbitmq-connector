@@ -1,0 +1,53 @@
+# Node.js files
+node_modules/
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test and coverage directories
+coverage/
+.nyc_output/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+
+# Local development files
+*.local
+
+# Build artifacts
+/dist
+/build
+
+# IDE specific files
+.idea/
+.vscode/
+*.sublime-*
+
+# Local development configuration
+.npmrc
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

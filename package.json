@@ -1,0 +1,58 @@
+{
+  "name": "node-red-contrib-rabbitmq-connector",
+  "version": "1.0.1",
+  "description": "A simplified RabbitMQ connector for Node-RED with essential features including manual acknowledgment and queue control",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepublishOnly": "npm version patch"
+  },
+  "keywords": [
+    "node-red",
+    "rabbitmq",
+    "amqp",
+    "messaging",
+    "queue",
+    "publish",
+    "subscribe",
+    "acknowledgment"
+  ],
+  "node-red": {
+    "version": ">=2.0.0",
+    "nodes": {
+      "rabbitmq-config": "lib/config-node.js",
+      "rabbitmq in": "lib/in-node.js",
+      "rabbitmq out": "lib/out-node.js",
+      "rabbitmq control": "lib/control-node.js",
+      "rabbitmq ack": "lib/ack-node.js"
+    }
+  },
+  "dependencies": {
+    "amqplib": "^0.10.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "eslint-config-standard": "^17.0.0",
+    "eslint-plugin-import": "^2.25.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/node-red-contrib-rabbitmq-connector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/node-red-contrib-rabbitmq-connector/issues"
+  },
+  "homepage": "https://github.com/yourusername/node-red-contrib-rabbitmq-connector#readme",
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "files": [
+    "lib/",
+    "README.md",
+    "examples/"
+  ]
+}

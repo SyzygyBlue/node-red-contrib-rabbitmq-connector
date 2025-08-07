@@ -1,0 +1,56 @@
+<!-- RabbitMQ Out Node (Editor) -->
+<script type="text/x-red" data-template-name="rabbitmq out">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> Server</label>
+    <input type="text" id="node-input-server" placeholder="RabbitMQ Config">
+  </div>
+  <div class="form-row">
+    <label for="node-input-exchange"><i class="fa fa-exchange"></i> Exchange</label>
+    <input type="text" id="node-input-exchange" placeholder="Exchange Name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-routingKey"><i class="fa fa-key"></i> Routing Key</label>
+    <input type="text" id="node-input-routingKey" placeholder="Routing Key">
+  </div>
+  <div class="form-row">
+    <label for="node-input-queue"><i class="fa fa-list"></i> Queue</label>
+    <input type="text" id="node-input-queue" placeholder="Queue Name (if no exchange)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-persistent"><i class="fa fa-save"></i> Persistent</label>
+    <input type="checkbox" id="node-input-persistent" style="width:auto;">
+  </div>
+</script>
+
+<script type="text/x-red" data-help-name="rabbitmq out">
+  <p>Publishes messages to a RabbitMQ exchange or queue.</p>
+  <h3>Inputs</h3>
+  <p>The node sends the <code>msg.payload</code> as the message body.</p>
+</script>
+
+<script type="text/javascript">
+RED.nodes.registerType('rabbitmq out', {
+  category: 'message queuing',
+  color: '#E6E0F8',
+  defaults: {
+    name: { value: '' },
+    server: { type: 'rabbitmq-config', required: true },
+    exchange: { value: '' },
+    routingKey: { value: '' },
+    queue: { value: '' },
+    persistent: { value: false }
+  },
+  inputs: 1,
+  outputs: 0,
+  icon: 'rabbitmq.png',
+  align: 'right',
+  label() {
+    return this.name || 'rabbitmq out';
+  },
+  paletteLabel: 'RabbitMQ out'
+});
+</script>

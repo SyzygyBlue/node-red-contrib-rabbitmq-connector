@@ -1,0 +1,74 @@
+<!-- RabbitMQ Config Node (Editor) -->
+<script type="text/x-red" data-template-name="rabbitmq-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="Name">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-host"><i class="fa fa-server"></i> Host</label>
+    <input type="text" id="node-config-input-host" placeholder="localhost">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-port"><i class="fa fa-plug"></i> Port</label>
+    <input type="number" id="node-config-input-port" placeholder="5672">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-vhost"><i class="fa fa-folder"></i> Virtual Host</label>
+    <input type="text" id="node-config-input-vhost" placeholder="/">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-username"><i class="fa fa-user"></i> Username</label>
+    <input type="text" id="node-config-input-username" placeholder="guest">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-password"><i class="fa fa-lock"></i> Password</label>
+    <input type="password" id="node-config-input-password" placeholder="guest">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-heartbeat"><i class="fa fa-heartbeat"></i> Heartbeat (sec)</label>
+    <input type="number" id="node-config-input-heartbeat" placeholder="60">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-connectionTimeout"><i class="fa fa-clock-o"></i> Connection Timeout (ms)</label>
+    <input type="number" id="node-config-input-connectionTimeout" placeholder="10000">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-reconnectTime"><i class="fa fa-refresh"></i> Reconnect Time (ms)</label>
+    <input type="number" id="node-config-input-reconnectTime" placeholder="5000">
+  </div>
+</script>
+
+<script type="text/x-red" data-help-name="rabbitmq-config">
+  <p>RabbitMQ server configuration node.</p>
+  <p>This node holds the connection details for a RabbitMQ server and is used by other RabbitMQ nodes.</p>
+  <h3>Details</h3>
+  <p>The configuration includes:</p>
+  <ul>
+    <li>Host and port of the RabbitMQ server</li>
+    <li>Virtual host, username, and password for authentication</li>
+    <li>Connection parameters like heartbeat, timeout, and reconnect time</li>
+  </ul>
+</script>
+
+<script type="text/javascript">
+RED.nodes.registerType('rabbitmq-config', {
+  category: 'config',
+  defaults: {
+    name: { value: 'RabbitMQ' },
+    host: { value: 'localhost' },
+    port: { value: 5672, validate: RED.validators.number() },
+    vhost: { value: '/' },
+    username: { value: 'guest' },
+    heartbeat: { value: 60, validate: RED.validators.number() },
+    connectionTimeout: { value: 10000, validate: RED.validators.number() },
+    reconnectTime: { value: 5000, validate: RED.validators.number() }
+  },
+  credentials: {
+    username: { type: 'text' },
+    password: { type: 'password' }
+  },
+  label() {
+    return this.name || 'RabbitMQ';
+  }
+});
+</script>
